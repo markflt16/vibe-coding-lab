@@ -1,0 +1,33 @@
+body {
+  font-family: "Microsoft YaHei", sans-serif;
+  background: #eef2f7;
+  color: #333;
+  margin: 0;
+  padding: 24px;
+  display: flex;            /* 弹性布局：让 main 居中 */
+  justify-content: center;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+main {
+  background: #ffffff;
+  width: 100%;
+  max-width: 420px;
+  padding: 24px;            /* 内边距：文字离卡片边缘的距离 */
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+header { text-align: center; }
+h1 { margin: 0 0 8px; font-size: 28px; }
+h2 { font-size: 20px; }
+
+ul { padding-left: 20px; line-height: 1.8; }
+
+footer {
+  margin-top: 16px;
+  font-size: 13px;
+  color: #888;
+  text-align: center;
+}
