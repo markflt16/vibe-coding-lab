@@ -57,3 +57,8 @@ li.done .text {
   text-decoration: line-through;
   color: #999;
 }
+.empty {
+  color: #999;
+  text-align: center;
+  padding: 12px 0;
+}
