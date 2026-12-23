@@ -19,16 +19,25 @@ h1 { margin-top: 0; font-size: 22px; }
 
 .add-row {
   display: flex;
+    flex-wrap: wrap;
   gap: 8px;
   margin-bottom: 16px;
 }
 
 #todo-input {
-  flex: 1;
+  flex: 1 1 100%;
   padding: 8px 10px;
   font-size: 15px;
   border: 1px solid #cfd6df;
   border-radius: 6px;
+}
+#due-date,
+#priority {
+  padding: 8px 10px;
+  font-size: 14px;
+  border: 1px solid #cfd6df;
+  border-radius: 6px;
+  background: #fff;
 }
 
 button {
@@ -49,7 +58,9 @@ li {
   border-bottom: 1px solid #edf0f4;
 }
 
-li .text { flex: 1; }
+li .content { flex: 1; min-width: 0; }
+li .text { display: block; }
+li .meta { display: block; font-size: 12px; color: #888; margin-top: 2px; }
 li .toggle { background: #e8eefc; color: #2f6fed; }
 li .delete { background: #fdecec; color: #d64545; }
 

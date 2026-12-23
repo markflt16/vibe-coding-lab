@@ -10,8 +10,14 @@
   <main>
     <h1>我的待办</h1>
 
-    <div class="add-row">
+   <div class="add-row">
       <input id="todo-input" type="text" placeholder="写下要做的事…" autocomplete="off">
+      <input id="due-date" type="date">
+      <select id="priority">
+        <option value="中">优先级：中</option>
+        <option value="高">优先级：高</option>
+        <option value="低">优先级：低</option>
+      </select>
       <button id="add-btn" type="button">添加</button>
     </div>
 

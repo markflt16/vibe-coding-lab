@@ -1,19 +1,33 @@
-// 阅读说明：标了【先当黑盒】的句子，现在只要知道"它负责干什么"，不用会默写，后面会反复用到。
+// 阅读说明：标了【先当黑盒】的句子，现在只要知道"它负责干什么"，不用会默写。
 
 // ===== 1. 找到页面上的元素 =====
 const input = document.getElementById("todo-input");
 const addBtn = document.getElementById("add-btn");
 const list = document.getElementById("todo-list");
 const emptyTip = document.getElementById("empty-tip");
+const dueDateInput = document.getElementById("due-date");
+const prioritySelect = document.getElementById("priority");
 
 // ===== 2. 数据：从 localStorage 读出来，没有就是空数组 =====
-// 【先当黑盒】JSON.parse：把储物柜里的文字变回数组；整行的意思 = 读回上次保存的待办,待办数据都存在 todos 这个数组里，每条长这样：{ text: "更新台账", done: false }。
+// 【先当黑盒】JSON.parse：把储物柜里的文字变回数组
 let todos = JSON.parse(localStorage.getItem("todos")) || [];
+
+// ===== 2.5 旧数据兼容：老数据没有 dueDate / priority，补上默认值 =====
+// 【先当黑盒】map：把数组里每一条加工成新样子，得到一个新数组
+todos = todos.map((item) => ({
+  text: item.text,
+  done: item.done,
+  dueDate: item.dueDate || "",
+  priority: item.priority || "中"
+}));
 
 function saveTodos() {
   // 【先当黑盒】JSON.stringify：把数组变成文字，才能放进浏览器储物柜
   localStorage.setItem("todos", JSON.stringify(todos));
 }
+
+// 把补齐后的结构存一次，旧数据就升级了
+saveTodos();
 
 // ===== 3. 按当前数据，把列表重新画一遍 =====
 function render() {
@@ -30,9 +44,19 @@ function createTodo(todo) {
   const li = document.createElement("li");
   if (todo.done) li.classList.add("done");
 
+  // 左边变成一个"内容块"：上面是标题，下面是截止日期和优先级
+  const content = document.createElement("div");
+  content.className = "content";
+
   const span = document.createElement("span");
   span.className = "text";
   span.textContent = todo.text;
+
+  const meta = document.createElement("span");
+  meta.className = "meta";
+  meta.textContent = "截止：" + (todo.dueDate || "未设置") + " · 优先级：" + todo.priority;
+
+  content.append(span, meta);
 
   const toggleBtn = document.createElement("button");
   toggleBtn.className = "toggle";
@@ -57,7 +81,7 @@ function createTodo(todo) {
     saveTodos();
   });
 
-  li.append(span, toggleBtn, deleteBtn);
+  li.append(content, toggleBtn, deleteBtn);
   return li;
 }
 
@@ -72,7 +96,12 @@ addBtn.addEventListener("click", () => {
     alert("一条待办最多 50 个字");
     return;
   }
-  todos.push({ text: text, done: false });
+  todos.push({
+    text: text,
+    done: false,
+    dueDate: dueDateInput.value,
+    priority: prioritySelect.value
+  });
   saveTodos();
   render();
   input.value = "";
