@@ -102,7 +102,7 @@ addBtn.addEventListener("click", () => {
     dueDate: dueDateInput.value,
     priority: prioritySelect.value
   });
-  saveTodos();
+ saveTodos();
   render();
   input.value = "";
 });
