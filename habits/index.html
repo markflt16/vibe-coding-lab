@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>习惯打卡</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>习惯打卡</h1>
+
+    <div class="add-row">
+      <label for="habit-input">新习惯</label>
+      <input id="habit-input" type="text" placeholder="例如：每天读书 20 分钟" autocomplete="off">
+      <button id="add-btn" type="button">添加习惯</button>
+    </div>
+
+    <p id="summary"></p>
+    <p id="empty-tip" class="empty">还没有习惯，先添加一个吧。</p>
+    <ul id="habit-list"></ul>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
