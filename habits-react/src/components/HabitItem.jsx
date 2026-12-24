@@ -4,10 +4,13 @@ function HabitItem(props) {
   return (
     <li className="habit-item">
       <span>{habit.name}</span>
-      {/* 【先当黑盒】三元表达式：done 为 true 显示前面那个词，否则显示后面那个 */}
-      <span className={habit.done ? "status done" : "status todo"}>
+      <button
+        type="button"
+        className={habit.done ? "status done" : "status todo"}
+        onClick={() => props.onToggle(habit.id)}
+      >
         {habit.done ? "已完成" : "未完成"}
-      </span>
+      </button>
     </li>
   );
 }
