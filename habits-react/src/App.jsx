@@ -1,16 +1,41 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Header from "./components/Header";
 import HabitList from "./components/HabitList";
 
-function App() {
-  const [habits, setHabits] = useState([
-    { id: 1, name: "喝 8 杯水", done: true },
-    { id: 2, name: "散步 20 分钟", done: false },
-    { id: 3, name: "读书 10 页", done: false },
-  ]);
+// 第一次打开、或浏览器里存的数据读不出来时，用这 3 条
+const defaultHabits = [
+  { id: 1, name: "喝 8 杯水", done: true },
+  { id: 2, name: "散步 20 分钟", done: false },
+  { id: 3, name: "读书 10 页", done: false },
+];
 
-  // 输入框里正在打的字，也是一个状态
+// 【先当黑盒】从浏览器里读上次的数据；读不到或内容不是合法 JSON，就用默认 3 条
+function loadHabits() {
+  try {
+    const saved = JSON.parse(localStorage.getItem("habits"));
+    if (Array.isArray(saved)) {
+      return saved;
+    }
+  } catch (error) {
+    // 存进去的内容坏了：忽略它，用默认数据
+  }
+  return defaultHabits;
+}
+
+function App() {
+  const [habits, setHabits] = useState(loadHabits());
+
   const [newName, setNewName] = useState("");
+
+  // 页面显示完后执行：只要 habits 变了，就把最新的列表存进浏览器
+  useEffect(() => {
+    try {
+      // 【先当黑盒】localStorage 只能存文字，所以先用 JSON.stringify 转成文字
+      localStorage.setItem("habits", JSON.stringify(habits));
+    } catch (error) {
+      // 浏览器不让存（无痕模式、空间满了）时，不影响页面继续用
+    }
+  }, [habits]);
 
   // 【先当黑盒】数出 done 为 true 的条数
   const doneCount = habits.filter((habit) => habit.done).length;
