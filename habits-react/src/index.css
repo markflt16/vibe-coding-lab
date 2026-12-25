@@ -97,3 +97,68 @@ body {
   outline: 2px solid #1d4ed8;
   outline-offset: 2px;
 }
+.stats {
+  margin: 4px 0 16px;
+  font-size: 14px;
+  color: #374151;
+}
+
+.stats p {
+  margin: 2px 0;
+}
+
+.filters {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.filter {
+  padding: 6px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 999px;
+  background-color: #ffffff;
+  cursor: pointer;
+}
+
+.filter.active {
+  background-color: #1d4ed8;
+  border-color: #1d4ed8;
+  color: #ffffff;
+}
+
+.habit-item {
+  gap: 12px;
+}
+
+.habit-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.habit-meta {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.habit-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.delete-btn {
+  border: none;
+  background: none;
+  padding: 4px 8px;
+  border-radius: 6px;
+  color: #b42318;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.delete-btn:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
