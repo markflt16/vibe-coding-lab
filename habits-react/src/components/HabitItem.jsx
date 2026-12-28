@@ -19,12 +19,12 @@ function HabitItem(props) {
         </div>
 
         <div className="flex shrink-0 items-center gap-1">
-          <Button
-            variant={done ? "success" : "muted"}
+           <Button
+            variant={done ? "success" : "secondary"}
             pressed={done}
             onClick={() => props.onToggle(habit.id)}
           >
-            {done ? "已完成" : "未完成"}
+            {done ? "撤销今日" : "今日打卡"}
           </Button>
           <Button variant="danger" onClick={() => props.onDelete(habit.id)}>
             删除

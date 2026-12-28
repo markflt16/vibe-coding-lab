@@ -42,6 +42,7 @@ function App() {
   const [habits, setHabits] = useState(loadHabits());
   const [newName, setNewName] = useState("");
   const [filter, setFilter] = useState("all");
+  const [formError, setFormError] = useState("");
 
   // 页面显示完后执行：只要 habits 变了，就把最新的列表存进浏览器
   useEffect(() => {
@@ -72,6 +73,10 @@ function App() {
     return true;
   });
 
+  const emptyText =
+    habits.length === 0
+      ? "还没有习惯，先在上面添加一个吧"
+      : "这个筛选条件下还没有习惯";
   function toggleHabit(id) {
     setHabits(
       habits.map((habit) => {
@@ -98,10 +103,16 @@ function App() {
 
   function addHabit(event) {
     event.preventDefault(); // 【先当黑盒】阻止表单提交时刷新整个页面
-    const name = newName.trim(); // 去掉前后空格
+       const name = newName.trim(); // 去掉前后空格
     if (name === "") {
+      setFormError("请先输入习惯名称");
       return;
     }
+    if (name.length > 20) {
+      setFormError("习惯名称最多 20 个字");
+      return;
+    }
+    setFormError("");
     const newHabit = { id: Date.now(), name: name, records: [] };
     setHabits([...habits, newHabit]); // 【先当黑盒】造一个新数组，末尾加一条
     setNewName(""); // 添加完清空输入框
@@ -112,16 +123,28 @@ function App() {
       <Header title="习惯打卡" doneCount={doneToday} total={habits.length} />
       <Stats rate={rate} bestStreak={bestStreak} />
 
-      <form className="mb-section flex gap-item" onSubmit={addHabit}>
-        <input
-          value={newName}
-          onChange={(event) => setNewName(event.target.value)}
-          placeholder="新习惯，比如：早睡"
-          aria-label="新习惯名称"
-          className="min-w-0 flex-1 rounded-control border border-line bg-surface px-3 py-2 text-body text-ink outline-none placeholder:text-muted focus-visible:ring-2 focus-visible:ring-brand"
-        />
-        <Button type="submit">添加</Button>
-      </form>
+    <div className="mb-section">
+        <form className="flex gap-item" onSubmit={addHabit}>
+          <input
+            value={newName}
+            onChange={(event) => {
+              setNewName(event.target.value);
+              setFormError("");
+            }}
+            maxLength={20}
+            aria-invalid={formError !== ""}
+            placeholder="新习惯（最多 20 字），比如：早睡"
+            aria-label="新习惯名称"
+            className="min-w-0 flex-1 rounded-control border border-line bg-surface px-3 py-2 text-body text-ink outline-none placeholder:text-muted focus-visible:ring-2 focus-visible:ring-brand"
+          />
+          <Button type="submit">添加</Button>
+        </form>
+        {formError !== "" && (
+          <p role="alert" className="mt-1 text-meta text-danger">
+            {formError}
+          </p>
+        )}
+      </div>
 
       <div className="mb-section flex gap-item">
         <Button
@@ -147,11 +170,17 @@ function App() {
         </Button>
       </div>
 
-      <HabitList
-        habits={visibleHabits}
-        onToggle={toggleHabit}
-        onDelete={deleteHabit}
-      />
+            {visibleHabits.length === 0 ? (
+        <p className="m-0 rounded-card border border-dashed border-line bg-surface p-section text-center text-body text-muted">
+          {emptyText}
+        </p>
+      ) : (
+        <HabitList
+          habits={visibleHabits}
+          onToggle={toggleHabit}
+          onDelete={deleteHabit}
+        />
+      )}
     </div>
   );
 }
