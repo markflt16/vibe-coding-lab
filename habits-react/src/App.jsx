@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import Header from "./components/Header";
 import HabitList from "./components/HabitList";
 import Stats from "./components/Stats";
+import Button from "./components/Button";
 import { todayKey, getBestStreak } from "./habitUtils";
 
 // 第一次打开、或浏览器里存的数据读不出来时，用这 3 条
@@ -107,41 +108,43 @@ function App() {
   }
 
   return (
-    <div className="app">
+    <div className="mx-auto w-full max-w-[560px] px-page py-page">
       <Header title="习惯打卡" doneCount={doneToday} total={habits.length} />
       <Stats rate={rate} bestStreak={bestStreak} />
 
-      <form className="add-form" onSubmit={addHabit}>
+      <form className="mb-section flex gap-item" onSubmit={addHabit}>
         <input
           value={newName}
           onChange={(event) => setNewName(event.target.value)}
           placeholder="新习惯，比如：早睡"
+          aria-label="新习惯名称"
+          className="min-w-0 flex-1 rounded-control border border-line bg-surface px-3 py-2 text-body text-ink outline-none placeholder:text-muted focus-visible:ring-2 focus-visible:ring-brand"
         />
-        <button type="submit">添加</button>
+        <Button type="submit">添加</Button>
       </form>
 
-      <div className="filters">
-        <button
-          type="button"
-          className={filter === "all" ? "filter active" : "filter"}
+      <div className="mb-section flex gap-item">
+        <Button
+          variant={filter === "all" ? "primary" : "secondary"}
+          pressed={filter === "all"}
           onClick={() => setFilter("all")}
         >
           全部
-        </button>
-        <button
-          type="button"
-          className={filter === "done" ? "filter active" : "filter"}
+        </Button>
+        <Button
+          variant={filter === "done" ? "primary" : "secondary"}
+          pressed={filter === "done"}
           onClick={() => setFilter("done")}
         >
           已完成
-        </button>
-        <button
-          type="button"
-          className={filter === "todo" ? "filter active" : "filter"}
+        </Button>
+        <Button
+          variant={filter === "todo" ? "primary" : "secondary"}
+          pressed={filter === "todo"}
           onClick={() => setFilter("todo")}
         >
           未完成
-        </button>
+        </Button>
       </div>
 
       <HabitList
