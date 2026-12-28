@@ -1,0 +1,29 @@
+# React 数据流笔记（习惯打卡）
+
+## 1. 数据放在哪
+
+- 真正的数据：`habits`（state），每条 `{ id, name, records }`，`records` 是打卡日期数组。
+- 其他 state：`newName`（输入框）、`filter`（筛选条件）、`formError`（提示文字）。
+- 派生值：`doneToday`、`rate`、`bestStreak`、`visibleHabits`、`emptyText`；每次渲染时根据 `habits` 现算，不单独保存。
+
+## 2. 数据怎么往下走
+
+```text
+App
+├── Header（title、doneCount、total）
+├── Stats（rate、bestStreak）
+├── Button（添加 / 筛选）
+└── HabitList（habits、onToggle、onDelete）
+    └── HabitItem（habit、onToggle、onDelete）
+
+    打卡：HabitItem 的 Button onClick → props.onToggle(habit.id) → App 的 toggleHabit → setHabits(新数组) → React 重新渲染 App → 新数据再传下去 → 页面更新。
+新增：表单 onSubmit → App 的 addHabit → setHabits([...habits, 新习惯]) + setNewName("")。
+删除：HabitItem → props.onDelete(habit.id) → App 的 deleteHabit → window.confirm → setHabits 过滤掉这一条。
+筛选：按钮 onClick → setFilter("all" / "done" / "todo") → visibleHabits 重新计算 → 只显示匹配的习惯。
+
+ useEffect 做什么
+读取：loadHabits() 在初始化时读一次 localStorage，并做坏数据容错。
+写入：useEffect 只负责“habits 变了就写回 localStorage”，不负责改数据。
+刷新后：从 localStorage 恢复 habits，完成率、连续天数、筛选结果再根据它算出来。
+
+状态在 App → props 往下传 → 事件回调往上走 → setState → React 重新渲染 → 数据再往下传。

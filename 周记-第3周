@@ -1,0 +1,23 @@
+
+### 2）新建仓库根目录的 `周记-第3周.md`
+
+
+# 第 3 周复盘（2027-01-04 – 2027-01-10）
+
+- 本周交付（附链接/commit）：
+  - React 版习惯打卡：https://markflt16.github.io/vibe-coding-lab/habits-react-site/
+  - 组件树：habits-react/组件树.md
+  - 3 条 UX 改进：habits-react/改进记录.md
+  - React 数据流笔记：habits-react/React数据流.md
+  - Lighthouse 基线：habits-react/Lighthouse基线.md
+  - 本周提交：Day 15–21 共 11 条（以 git log --oneline 为准）
+- 最大的卡点、根因、下次如何提前发现：
+  - 目前只能理解代码逻辑，但是要真正上手写代码还做不到
+- 我让 AI 写了什么？哪部分我能独立解释？哪部分还不能？
+  - 能解释 App 的状态和数据流；Tailwind 长类名和日期函数还要照抄
+- 本周手写/手改的代码：
+  - 暂无
+- 下周只改的 3 件事：
+  1. 把习惯打卡迁到 TypeScript（Day 22–23）
+  2. 学 React Router 与环境变量（Day 25–26）
+  3. 做可搜索的 API 浏览器（Day 24、27）
